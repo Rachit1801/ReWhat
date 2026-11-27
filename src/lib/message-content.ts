@@ -31,7 +31,7 @@ export function richContent(text: string): RichContent | null {
   return null;
 }
 
-function seconds(time: string) {
+export function timeInSeconds(time: string) {
   const match = time.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([ap]m)?$/i);
   if (!match) return NaN;
   let hour = Number(match[1]);
@@ -41,7 +41,7 @@ function seconds(time: string) {
 
 export function isGrouped(message: Message, previous?: Message) {
   if (!message.sender || previous?.sender !== message.sender || previous.dateKey !== message.dateKey) return false;
-  const gap = seconds(message.time) - seconds(previous.time);
+  const gap = timeInSeconds(message.time) - timeInSeconds(previous.time);
   return gap >= 0 && gap < 5 * 60;
 }
 

@@ -23,7 +23,7 @@ The production `dist/` directory is a static site. The build inserts a CSP with 
 
 A bundled, inline module worker reads the ZIP directory and parses text. It never uploads the File. Media entries are extracted on demand and rendered through Blob URLs. The worker is bundled inline so the first import does not need a network request after the application loads. Media inflation is serialized, and unused Blob URLs are evicted above a 64 MiB cache budget. Clearing/replacing a chat terminates its worker and revokes its URLs.
 
-The session exists only in memory. Refreshing the page clears imported data. There are no cookies, localStorage, IndexedDB, analytics, external fonts, link previews, or backend endpoints. Clicking a message link explicitly opens the destination with no referrer.
+The session exists only in memory. Refreshing the page clears imported data. Chat Insights runs in the browser. There are no cookies, localStorage, IndexedDB, usage tracking, external fonts, link previews, or backend endpoints. Clicking a message link explicitly opens the destination with no referrer.
 
 The archive limit is 1 GiB, the transcript limit 32 MiB, the individual extracted media limit 256 MiB, and the archive entry limit 25,000. Actual decompressed byte counts are checked as well as ZIP metadata. Password-protected and corrupt archives receive errors.
 
